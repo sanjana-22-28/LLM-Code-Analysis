@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🔍 LLM Code Analysis System
 
 **Intelligent Static Code Analysis, Defect Prediction, and Automated Refactoring Assistance Using Large Language Models and Program Representation Techniques**
@@ -146,3 +147,7 @@ LOC, SLOC, comments, blank lines, comment ratio, avg/max cyclomatic complexity, 
 - The ML model is **auto-trained** on first run using synthetic data and saved to `models/`
 - LLM analysis works **without** an API key (gracefully degrades to show offline message)
 - Reports are saved to `reports/` as HTML + JSON
+=======
+# LLM-Code-Analysis
+Frontend &amp; Backend project : Analyzes the LLM Code
+>>>>>>> 253e1011abf05b2877023c507a79a89fb1825d6e
