@@ -1,0 +1,1198 @@
+{
+  "filename": "buggy.py",
+  "static_findings": [
+    {
+      "rule_id": "SA003",
+      "severity": "ERROR",
+      "line": 124,
+      "message": "Function `append_item` uses a mutable default argument ([]).",
+      "suggestion": "Use `None` as default and initialise inside the function body."
+    },
+    {
+      "rule_id": "SA007",
+      "severity": "WARNING",
+      "line": 17,
+      "message": "Function `__init__` has 11 parameters (threshold: 6).",
+      "suggestion": "Consider grouping parameters into a data class or configuration object."
+    },
+    {
+      "rule_id": "SA010",
+      "severity": "WARNING",
+      "line": 39,
+      "message": "String/list concatenation with `+=` inside a loop can be O(n\u00b2).",
+      "suggestion": "Use `list.append()` + `''.join()` pattern for string building."
+    },
+    {
+      "rule_id": "SA007",
+      "severity": "WARNING",
+      "line": 42,
+      "message": "Function `validate_data` has 8 parameters (threshold: 6).",
+      "suggestion": "Consider grouping parameters into a data class or configuration object."
+    },
+    {
+      "rule_id": "SA005",
+      "severity": "WARNING",
+      "line": 64,
+      "message": "Deep nesting detected (depth \u2265 4). Reduces readability.",
+      "suggestion": "Consider extracting deeply nested logic into helper functions."
+    },
+    {
+      "rule_id": "SA005",
+      "severity": "WARNING",
+      "line": 65,
+      "message": "Deep nesting detected (depth \u2265 5). Reduces readability.",
+      "suggestion": "Consider extracting deeply nested logic into helper functions."
+    },
+    {
+      "rule_id": "SA005",
+      "severity": "WARNING",
+      "line": 66,
+      "message": "Deep nesting detected (depth \u2265 6). Reduces readability.",
+      "suggestion": "Consider extracting deeply nested logic into helper functions."
+    },
+    {
+      "rule_id": "SA004",
+      "severity": "WARNING",
+      "line": 72,
+      "message": "Variable `query` is assigned but never used in `save_to_db`.",
+      "suggestion": "Remove `query` or prefix with `_` if intentionally unused."
+    },
+    {
+      "rule_id": "SA004",
+      "severity": "WARNING",
+      "line": 81,
+      "message": "Variable `password` is assigned but never used in `send_email`.",
+      "suggestion": "Remove `password` or prefix with `_` if intentionally unused."
+    },
+    {
+      "rule_id": "SA004",
+      "severity": "WARNING",
+      "line": 82,
+      "message": "Variable `api_key` is assigned but never used in `send_email`.",
+      "suggestion": "Remove `api_key` or prefix with `_` if intentionally unused."
+    },
+    {
+      "rule_id": "SA001",
+      "severity": "WARNING",
+      "line": 103,
+      "message": "Bare `except:` catches all exceptions including SystemExit/KeyboardInterrupt.",
+      "suggestion": "Use `except Exception as e:` to avoid suppressing critical exceptions."
+    },
+    {
+      "rule_id": "SA009",
+      "severity": "WARNING",
+      "line": 109,
+      "message": "`global global_cache` statement makes code harder to test and reason about.",
+      "suggestion": "Refactor to pass state explicitly or use class attributes."
+    },
+    {
+      "rule_id": "SA001",
+      "severity": "WARNING",
+      "line": 134,
+      "message": "Bare `except:` catches all exceptions including SystemExit/KeyboardInterrupt.",
+      "suggestion": "Use `except Exception as e:` to avoid suppressing critical exceptions."
+    },
+    {
+      "rule_id": "SA004",
+      "severity": "WARNING",
+      "line": 149,
+      "message": "Variable `unused1` is assigned but never used in `compute_totals`.",
+      "suggestion": "Remove `unused1` or prefix with `_` if intentionally unused."
+    },
+    {
+      "rule_id": "SA004",
+      "severity": "WARNING",
+      "line": 150,
+      "message": "Variable `unused2` is assigned but never used in `compute_totals`.",
+      "suggestion": "Remove `unused2` or prefix with `_` if intentionally unused."
+    },
+    {
+      "rule_id": "SA010",
+      "severity": "WARNING",
+      "line": 152,
+      "message": "String/list concatenation with `+=` inside a loop can be O(n\u00b2).",
+      "suggestion": "Use `list.append()` + `''.join()` pattern for string building."
+    },
+    {
+      "rule_id": "SA002",
+      "severity": "INFO",
+      "line": 9,
+      "message": "Magic number `30` found. Consider using a named constant.",
+      "suggestion": "Define a module-level constant, e.g. MAX_RETRY = 30"
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 33,
+      "message": "Public function `read_file` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA011",
+      "severity": "INFO",
+      "line": 52,
+      "message": "`print()` found in production code.",
+      "suggestion": "Replace with the `logging` module for proper log-level control."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 59,
+      "message": "Public function `process` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA002",
+      "severity": "INFO",
+      "line": 63,
+      "message": "Magic number `5` found. Consider using a named constant.",
+      "suggestion": "Define a module-level constant, e.g. MAX_RETRY = 5"
+    },
+    {
+      "rule_id": "SA002",
+      "severity": "INFO",
+      "line": 66,
+      "message": "Magic number `75` found. Consider using a named constant.",
+      "suggestion": "Define a module-level constant, e.g. MAX_RETRY = 75"
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 70,
+      "message": "Public function `save_to_db` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA011",
+      "severity": "INFO",
+      "line": 75,
+      "message": "`print()` found in production code.",
+      "suggestion": "Replace with the `logging` module for proper log-level control."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 77,
+      "message": "Public function `send_email` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA011",
+      "severity": "INFO",
+      "line": 79,
+      "message": "`print()` found in production code.",
+      "suggestion": "Replace with the `logging` module for proper log-level control."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 85,
+      "message": "Public function `calculate_statistics` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 98,
+      "message": "Public function `retry_operation` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA002",
+      "severity": "INFO",
+      "line": 105,
+      "message": "Magic number `3` found. Consider using a named constant.",
+      "suggestion": "Define a module-level constant, e.g. MAX_RETRY = 3"
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 108,
+      "message": "Public function `log_error` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA011",
+      "severity": "INFO",
+      "line": 111,
+      "message": "`print()` found in production code.",
+      "suggestion": "Replace with the `logging` module for proper log-level control."
+    },
+    {
+      "rule_id": "SA002",
+      "severity": "INFO",
+      "line": 113,
+      "message": "Magic number `15` found. Consider using a named constant.",
+      "suggestion": "Define a module-level constant, e.g. MAX_RETRY = 15"
+    },
+    {
+      "rule_id": "SA002",
+      "severity": "INFO",
+      "line": 113,
+      "message": "Magic number `3` found. Consider using a named constant.",
+      "suggestion": "Define a module-level constant, e.g. MAX_RETRY = 3"
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 113,
+      "message": "Public function `transform` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 124,
+      "message": "Public function `append_item` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 130,
+      "message": "Public function `fetch_data` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 139,
+      "message": "Public function `fibonacci` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    },
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 147,
+      "message": "Public function `compute_totals` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    }
+  ],
+  "defect_prediction": {
+    "probability": 0.1034,
+    "risk_level": "LOW",
+    "risk_color": "#22c55e",
+    "top_risk_factors": [
+      {
+        "factor": "Deep code nesting",
+        "value": 6.0,
+        "threshold": 4,
+        "exceeded": true
+      },
+      {
+        "factor": "Too many function parameters",
+        "value": 11.0,
+        "threshold": 6,
+        "exceeded": true
+      }
+    ],
+    "features": {
+      "loc": 172.0,
+      "sloc": 118.0,
+      "comments": 33.0,
+      "blank": 26.0,
+      "comment_ratio": 0.19186046511627908,
+      "avg_complexity": 2.1363636363636362,
+      "max_complexity": 7.0,
+      "num_functions": 21.0,
+      "num_classes": 1.0,
+      "avg_function_length": 6.238095238095238,
+      "max_function_length": 16.0,
+      "num_imports": 5.0,
+      "num_globals": 1.0,
+      "avg_params": 2.380952380952381,
+      "max_params": 11.0,
+      "avg_nesting": 0.8095238095238095,
+      "max_nesting": 6.0,
+      "halstead_volume": 554.0578387986178,
+      "halstead_difficulty": 6.212962962962963,
+      "halstead_effort": 3442.340831795116,
+      "maintainability_index": 57.56750457105799,
+      "num_try_except": 2.0,
+      "num_assertions": 0.0,
+      "has_type_hints": 1.0,
+      "coupling": 6.0
+    },
+    "feature_names": [
+      "loc",
+      "sloc",
+      "comments",
+      "blank",
+      "comment_ratio",
+      "avg_complexity",
+      "max_complexity",
+      "num_functions",
+      "num_classes",
+      "avg_function_length",
+      "max_function_length",
+      "num_imports",
+      "num_globals",
+      "avg_params",
+      "max_params",
+      "avg_nesting",
+      "max_nesting",
+      "halstead_volume",
+      "halstead_difficulty",
+      "halstead_effort",
+      "maintainability_index",
+      "num_try_except",
+      "num_assertions",
+      "has_type_hints",
+      "coupling"
+    ]
+  },
+  "smells": [
+    {
+      "smell_id": "CS002",
+      "name": "Large Class",
+      "severity": "WARNING",
+      "line": 12,
+      "element": "DataProcessor",
+      "description": "`DataProcessor` has 109 lines and 16 methods. Consider splitting responsibilities."
+    },
+    {
+      "smell_id": "CS003",
+      "name": "Long Parameter List",
+      "severity": "WARNING",
+      "line": 17,
+      "element": "__init__",
+      "description": "`__init__` takes 11 parameters. Introduce a parameter object."
+    },
+    {
+      "smell_id": "CS003",
+      "name": "Long Parameter List",
+      "severity": "WARNING",
+      "line": 42,
+      "element": "validate_data",
+      "description": "`validate_data` takes 8 parameters. Introduce a parameter object."
+    },
+    {
+      "smell_id": "CS004",
+      "name": "Dead Code",
+      "severity": "WARNING",
+      "line": 75,
+      "element": "",
+      "description": "Unreachable code after `Return` at line 74."
+    },
+    {
+      "smell_id": "CS005",
+      "name": "Duplicate Literals",
+      "severity": "WARNING",
+      "line": 148,
+      "element": "",
+      "description": "Literal `0` appears 8 times (lines [148, 88, 92, 99, 141]). Extract to a named constant."
+    },
+    {
+      "smell_id": "CS005",
+      "name": "Duplicate Literals",
+      "severity": "WARNING",
+      "line": 51,
+      "element": "",
+      "description": "Literal `'pending'` appears 3 times (lines [51, 53, 55]). Extract to a named constant."
+    },
+    {
+      "smell_id": "CS005",
+      "name": "Duplicate Literals",
+      "severity": "WARNING",
+      "line": 143,
+      "element": "",
+      "description": "Literal `2` appears 3 times (lines [143, 94, 113]). Extract to a named constant."
+    },
+    {
+      "smell_id": "CS005",
+      "name": "Duplicate Literals",
+      "severity": "WARNING",
+      "line": 51,
+      "element": "",
+      "description": "Literal `'status'` appears 4 times (lines [51, 53, 54, 55]). Extract to a named constant."
+    },
+    {
+      "smell_id": "CS005",
+      "name": "Duplicate Literals",
+      "severity": "WARNING",
+      "line": 90,
+      "element": "",
+      "description": "Literal `'value'` appears 4 times (lines [90, 48, 48, 94]). Extract to a named constant."
+    }
+  ],
+  "refactoring": [
+    {
+      "smell": {
+        "smell_id": "CS002",
+        "name": "Large Class",
+        "severity": "WARNING",
+        "line": 12,
+        "element": "DataProcessor",
+        "description": "`DataProcessor` has 109 lines and 16 methods. Consider splitting responsibilities."
+      },
+      "refactoring_name": "Extract Class / Single Responsibility",
+      "explanation": "Split the large class into multiple cohesive classes, each with a single responsibility.",
+      "refactored_code": "",
+      "risk_level": "MEDIUM",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS003",
+        "name": "Long Parameter List",
+        "severity": "WARNING",
+        "line": 17,
+        "element": "__init__",
+        "description": "`__init__` takes 11 parameters. Introduce a parameter object."
+      },
+      "refactoring_name": "Introduce Parameter Object",
+      "explanation": "Group related parameters into a dataclass or named tuple to reduce the parameter count.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS003",
+        "name": "Long Parameter List",
+        "severity": "WARNING",
+        "line": 42,
+        "element": "validate_data",
+        "description": "`validate_data` takes 8 parameters. Introduce a parameter object."
+      },
+      "refactoring_name": "Introduce Parameter Object",
+      "explanation": "Group related parameters into a dataclass or named tuple to reduce the parameter count.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS004",
+        "name": "Dead Code",
+        "severity": "WARNING",
+        "line": 75,
+        "element": "",
+        "description": "Unreachable code after `Return` at line 74."
+      },
+      "refactoring_name": "Remove Dead Code",
+      "explanation": "Delete unreachable statements after return/raise/break/continue.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS005",
+        "name": "Duplicate Literals",
+        "severity": "WARNING",
+        "line": 148,
+        "element": "",
+        "description": "Literal `0` appears 8 times (lines [148, 88, 92, 99, 141]). Extract to a named constant."
+      },
+      "refactoring_name": "Replace Magic Literals with Named Constants",
+      "explanation": "Extract repeated literals into module-level constants with descriptive names.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS005",
+        "name": "Duplicate Literals",
+        "severity": "WARNING",
+        "line": 51,
+        "element": "",
+        "description": "Literal `'pending'` appears 3 times (lines [51, 53, 55]). Extract to a named constant."
+      },
+      "refactoring_name": "Replace Magic Literals with Named Constants",
+      "explanation": "Extract repeated literals into module-level constants with descriptive names.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS005",
+        "name": "Duplicate Literals",
+        "severity": "WARNING",
+        "line": 143,
+        "element": "",
+        "description": "Literal `2` appears 3 times (lines [143, 94, 113]). Extract to a named constant."
+      },
+      "refactoring_name": "Replace Magic Literals with Named Constants",
+      "explanation": "Extract repeated literals into module-level constants with descriptive names.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS005",
+        "name": "Duplicate Literals",
+        "severity": "WARNING",
+        "line": 51,
+        "element": "",
+        "description": "Literal `'status'` appears 4 times (lines [51, 53, 54, 55]). Extract to a named constant."
+      },
+      "refactoring_name": "Replace Magic Literals with Named Constants",
+      "explanation": "Extract repeated literals into module-level constants with descriptive names.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    },
+    {
+      "smell": {
+        "smell_id": "CS005",
+        "name": "Duplicate Literals",
+        "severity": "WARNING",
+        "line": 90,
+        "element": "",
+        "description": "Literal `'value'` appears 4 times (lines [90, 48, 48, 94]). Extract to a named constant."
+      },
+      "refactoring_name": "Replace Magic Literals with Named Constants",
+      "explanation": "Extract repeated literals into module-level constants with descriptive names.",
+      "refactored_code": "",
+      "risk_level": "LOW",
+      "source": "rule"
+    }
+  ],
+  "ast_data": {
+    "functions": [
+      {
+        "name": "__init__",
+        "line_start": 17,
+        "line_end": 31,
+        "length": 15,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "path",
+            "annotation": null
+          },
+          {
+            "name": "db_host",
+            "annotation": null
+          },
+          {
+            "name": "db_port",
+            "annotation": null
+          },
+          {
+            "name": "email_host",
+            "annotation": null
+          },
+          {
+            "name": "email_port",
+            "annotation": null
+          },
+          {
+            "name": "log_path",
+            "annotation": null
+          },
+          {
+            "name": "max_retry",
+            "annotation": null
+          },
+          {
+            "name": "batch_size",
+            "annotation": null
+          },
+          {
+            "name": "encoding",
+            "annotation": null
+          },
+          {
+            "name": "delimiter",
+            "annotation": null
+          }
+        ],
+        "num_args": 11,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "read_file",
+        "line_start": 33,
+        "line_end": 40,
+        "length": 8,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "filepath",
+            "annotation": null
+          }
+        ],
+        "num_args": 2,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 1
+      },
+      {
+        "name": "validate_data",
+        "line_start": 42,
+        "line_end": 57,
+        "length": 16,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "data",
+            "annotation": null
+          },
+          {
+            "name": "min_val",
+            "annotation": null
+          },
+          {
+            "name": "max_val",
+            "annotation": null
+          },
+          {
+            "name": "required_fields",
+            "annotation": null
+          },
+          {
+            "name": "extra_check",
+            "annotation": null
+          },
+          {
+            "name": "flag1",
+            "annotation": null
+          },
+          {
+            "name": "flag2",
+            "annotation": null
+          }
+        ],
+        "num_args": 8,
+        "returns": null,
+        "docstring": "Validate with too many params.",
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 2
+      },
+      {
+        "name": "process",
+        "line_start": 59,
+        "line_end": 68,
+        "length": 10,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "data",
+            "annotation": null
+          }
+        ],
+        "num_args": 2,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 6
+      },
+      {
+        "name": "save_to_db",
+        "line_start": 70,
+        "line_end": 75,
+        "length": 6,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "data",
+            "annotation": null
+          }
+        ],
+        "num_args": 2,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "send_email",
+        "line_start": 77,
+        "line_end": 83,
+        "length": 7,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "to",
+            "annotation": null
+          },
+          {
+            "name": "subject",
+            "annotation": null
+          },
+          {
+            "name": "body",
+            "annotation": null
+          }
+        ],
+        "num_args": 4,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "calculate_statistics",
+        "line_start": 85,
+        "line_end": 96,
+        "length": 12,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "data",
+            "annotation": null
+          }
+        ],
+        "num_args": 2,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 1
+      },
+      {
+        "name": "retry_operation",
+        "line_start": 98,
+        "line_end": 106,
+        "length": 9,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "operation",
+            "annotation": null
+          },
+          {
+            "name": "args",
+            "annotation": null
+          }
+        ],
+        "num_args": 3,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 4
+      },
+      {
+        "name": "log_error",
+        "line_start": 108,
+        "line_end": 111,
+        "length": 4,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "msg",
+            "annotation": null
+          }
+        ],
+        "num_args": 2,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "transform",
+        "line_start": 113,
+        "line_end": 113,
+        "length": 1,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          },
+          {
+            "name": "x",
+            "annotation": null
+          }
+        ],
+        "num_args": 2,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "_helper1",
+        "line_start": 115,
+        "line_end": 115,
+        "length": 1,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "_helper2",
+        "line_start": 116,
+        "line_end": 116,
+        "length": 1,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "_helper3",
+        "line_start": 117,
+        "line_end": 117,
+        "length": 1,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "_helper4",
+        "line_start": 118,
+        "line_end": 118,
+        "length": 1,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "_helper5",
+        "line_start": 119,
+        "line_end": 119,
+        "length": 1,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "_helper6",
+        "line_start": 120,
+        "line_end": 120,
+        "length": 1,
+        "args": [
+          {
+            "name": "self",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "append_item",
+        "line_start": 124,
+        "line_end": 126,
+        "length": 3,
+        "args": [
+          {
+            "name": "item",
+            "annotation": null
+          },
+          {
+            "name": "lst",
+            "annotation": null
+          }
+        ],
+        "num_args": 2,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      },
+      {
+        "name": "fetch_data",
+        "line_start": 130,
+        "line_end": 135,
+        "length": 6,
+        "args": [
+          {
+            "name": "url",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 2
+      },
+      {
+        "name": "fibonacci",
+        "line_start": 139,
+        "line_end": 143,
+        "length": 5,
+        "args": [
+          {
+            "name": "n",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 1
+      },
+      {
+        "name": "compute_totals",
+        "line_start": 147,
+        "line_end": 153,
+        "length": 7,
+        "args": [
+          {
+            "name": "records",
+            "annotation": null
+          }
+        ],
+        "num_args": 1,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 1
+      },
+      {
+        "name": "calculate_average",
+        "line_start": 157,
+        "line_end": 172,
+        "length": 16,
+        "args": [
+          {
+            "name": "numbers",
+            "annotation": "list[float]"
+          }
+        ],
+        "num_args": 1,
+        "returns": "float",
+        "docstring": "Calculate the arithmetic mean of a list of numbers.\n\nArgs:\n    numbers: Non-empty list of numeric values.\n\nReturns:\n    Arithmetic mean of the input values.\n\nRaises:\n    ValueError: If the input list is empty.",
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 1
+      }
+    ],
+    "classes": [
+      {
+        "name": "DataProcessor",
+        "line_start": 12,
+        "line_end": 120,
+        "length": 109,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "read_file",
+          "validate_data",
+          "process",
+          "save_to_db",
+          "send_email",
+          "calculate_statistics",
+          "retry_operation",
+          "log_error",
+          "transform",
+          "_helper1",
+          "_helper2",
+          "_helper3",
+          "_helper4",
+          "_helper5",
+          "_helper6"
+        ],
+        "num_methods": 16,
+        "docstring": "A god class that handles reading, processing, validating, saving,\nsending emails, logging \u00e2\u20ac\u201d all in one place."
+      }
+    ],
+    "imports": [
+      {
+        "type": "import",
+        "name": "os",
+        "alias": null,
+        "line": 3
+      },
+      {
+        "type": "import",
+        "name": "sys",
+        "alias": null,
+        "line": 3
+      },
+      {
+        "type": "import",
+        "name": "json",
+        "alias": null,
+        "line": 4
+      },
+      {
+        "type": "from_import",
+        "module": "datetime",
+        "name": "datetime",
+        "alias": null,
+        "line": 5
+      },
+      {
+        "type": "import",
+        "name": "smtplib",
+        "alias": null,
+        "line": 78
+      },
+      {
+        "type": "import",
+        "name": "urllib.request",
+        "alias": null,
+        "line": 132
+      }
+    ],
+    "globals": [
+      "global_cache"
+    ],
+    "call_graph": {
+      "__init__": [],
+      "read_file": [
+        "open",
+        "f.readlines"
+      ],
+      "validate_data": [
+        "range",
+        "len",
+        "errors.append",
+        "str",
+        "print"
+      ],
+      "process": [
+        "result.append"
+      ],
+      "save_to_db": [
+        "str",
+        "print"
+      ],
+      "send_email": [
+        "print"
+      ],
+      "calculate_statistics": [
+        "len",
+        "len",
+        "len"
+      ],
+      "retry_operation": [
+        "operation"
+      ],
+      "log_error": [
+        "global_cache.append",
+        "print"
+      ],
+      "transform": [],
+      "_helper1": [],
+      "_helper2": [],
+      "_helper3": [],
+      "_helper4": [],
+      "_helper5": [],
+      "_helper6": [],
+      "append_item": [
+        "lst.append"
+      ],
+      "fetch_data": [
+        "urllib.request.urlopen(url).read",
+        "urllib.request.urlopen"
+      ],
+      "fibonacci": [
+        "fibonacci",
+        "fibonacci"
+      ],
+      "compute_totals": [
+        "r.get"
+      ],
+      "calculate_average": [
+        "ValueError",
+        "sum",
+        "len"
+      ]
+    },
+    "summary": {
+      "total_lines": 172,
+      "blank_lines": 26,
+      "comment_lines": 13,
+      "code_lines": 133,
+      "num_functions": 21,
+      "num_classes": 1,
+      "num_imports": 6,
+      "comment_ratio": 0.076
+    }
+  },
+  "llm_findings": [],
+  "fn_predictions": []
+}

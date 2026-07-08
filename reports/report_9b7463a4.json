@@ -1,0 +1,280 @@
+{
+  "id": "966c8ba8",
+  "filename": "pasted_code.py",
+  "timestamp": "2026-02-25T20:54:09.651942",
+  "source_preview": "def add():\r\n    return a+b",
+  "ast_data": {
+    "functions": [
+      {
+        "name": "add",
+        "line_start": 1,
+        "line_end": 2,
+        "length": 2,
+        "args": [],
+        "num_args": 0,
+        "returns": null,
+        "docstring": null,
+        "decorators": [],
+        "is_async": false,
+        "max_nesting": 0
+      }
+    ],
+    "classes": [],
+    "imports": [],
+    "globals": [],
+    "call_graph": {
+      "add": []
+    },
+    "summary": {
+      "total_lines": 2,
+      "blank_lines": 0,
+      "comment_lines": 0,
+      "code_lines": 2,
+      "num_functions": 1,
+      "num_classes": 0,
+      "num_imports": 0,
+      "comment_ratio": 0.0
+    }
+  },
+  "ast_tree": {
+    "name": "Module",
+    "children": [
+      {
+        "name": "FunctionDef\nname=add\nreturns=None\ntype_comment=None",
+        "children": [
+          {
+            "name": "arguments\nvararg=None\nkwarg=None",
+            "children": []
+          },
+          {
+            "name": "Return",
+            "children": [
+              {
+                "name": "BinOp",
+                "children": [
+                  {
+                    "name": "Name\nid=a",
+                    "children": [
+                      {
+                        "name": "Load",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Add",
+                    "children": []
+                  },
+                  {
+                    "name": "Name\nid=b",
+                    "children": [
+                      {
+                        "name": "Load",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cfg_data": {
+    "add": {
+      "nodes": [
+        {
+          "id": 1,
+          "label": "ENTRY",
+          "color": "#22c55e"
+        },
+        {
+          "id": 2,
+          "label": "EXIT",
+          "color": "#ef4444"
+        }
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "label": "return"
+        }
+      ]
+    }
+  },
+  "pdg_data": {
+    "nodes": [],
+    "edges": []
+  },
+  "static_findings": [
+    {
+      "rule_id": "SA008",
+      "severity": "INFO",
+      "line": 1,
+      "message": "Public function `add` has no docstring.",
+      "suggestion": "Add a docstring describing arguments, return value, and side effects."
+    }
+  ],
+  "static_summary": {
+    "total": 1,
+    "errors": 0,
+    "warnings": 0,
+    "info": 1
+  },
+  "llm_findings": [
+    {
+      "rule_id": "LLM000",
+      "severity": "INFO",
+      "line": 0,
+      "message": "LLM analysis unavailable. Set GOOGLE_GEMINI_API_KEY in .env to enable.",
+      "suggestion": "Get a free API key at https://aistudio.google.com/app/apikey",
+      "confidence": 1.0,
+      "source": "system"
+    }
+  ],
+  "defect_prediction": {
+    "probability": 0.1909,
+    "risk_level": "LOW",
+    "risk_color": "#22c55e",
+    "top_risk_factors": [
+      {
+        "factor": "Very low comment density",
+        "value": 0.0,
+        "threshold": 0.05,
+        "exceeded": true
+      }
+    ],
+    "features": {
+      "loc": 2.0,
+      "sloc": 2.0,
+      "comments": 0.0,
+      "blank": 0.0,
+      "comment_ratio": 0.0,
+      "avg_complexity": 1.0,
+      "max_complexity": 1.0,
+      "num_functions": 1.0,
+      "num_classes": 0.0,
+      "avg_function_length": 2.0,
+      "max_function_length": 2.0,
+      "num_imports": 0.0,
+      "num_globals": 0.0,
+      "avg_params": 0.0,
+      "max_params": 0.0,
+      "avg_nesting": 0.0,
+      "max_nesting": 0.0,
+      "halstead_volume": 4.754887502163469,
+      "halstead_difficulty": 0.5,
+      "halstead_effort": 2.3774437510817346,
+      "maintainability_index": 88.5574946685516,
+      "num_try_except": 0.0,
+      "num_assertions": 0.0,
+      "has_type_hints": 0.0,
+      "coupling": 0.0
+    },
+    "feature_names": [
+      "loc",
+      "sloc",
+      "comments",
+      "blank",
+      "comment_ratio",
+      "avg_complexity",
+      "max_complexity",
+      "num_functions",
+      "num_classes",
+      "avg_function_length",
+      "max_function_length",
+      "num_imports",
+      "num_globals",
+      "avg_params",
+      "max_params",
+      "avg_nesting",
+      "max_nesting",
+      "halstead_volume",
+      "halstead_difficulty",
+      "halstead_effort",
+      "maintainability_index",
+      "num_try_except",
+      "num_assertions",
+      "has_type_hints",
+      "coupling"
+    ]
+  },
+  "fn_predictions": [
+    {
+      "probability": 0.1909,
+      "risk_level": "LOW",
+      "risk_color": "#22c55e",
+      "top_risk_factors": [
+        {
+          "factor": "Very low comment density",
+          "value": 0.0,
+          "threshold": 0.05,
+          "exceeded": true
+        }
+      ],
+      "features": {
+        "loc": 2.0,
+        "sloc": 2.0,
+        "comments": 0.0,
+        "blank": 0.0,
+        "comment_ratio": 0.0,
+        "avg_complexity": 1.0,
+        "max_complexity": 1.0,
+        "num_functions": 1.0,
+        "num_classes": 0.0,
+        "avg_function_length": 2.0,
+        "max_function_length": 2.0,
+        "num_imports": 0.0,
+        "num_globals": 0.0,
+        "avg_params": 0.0,
+        "max_params": 0.0,
+        "avg_nesting": 0.0,
+        "max_nesting": 0.0,
+        "halstead_volume": 4.754887502163469,
+        "halstead_difficulty": 0.5,
+        "halstead_effort": 2.3774437510817346,
+        "maintainability_index": 88.5574946685516,
+        "num_try_except": 0.0,
+        "num_assertions": 0.0,
+        "has_type_hints": 0.0,
+        "coupling": 0.0
+      },
+      "feature_names": [
+        "loc",
+        "sloc",
+        "comments",
+        "blank",
+        "comment_ratio",
+        "avg_complexity",
+        "max_complexity",
+        "num_functions",
+        "num_classes",
+        "avg_function_length",
+        "max_function_length",
+        "num_imports",
+        "num_globals",
+        "avg_params",
+        "max_params",
+        "avg_nesting",
+        "max_nesting",
+        "halstead_volume",
+        "halstead_difficulty",
+        "halstead_effort",
+        "maintainability_index",
+        "num_try_except",
+        "num_assertions",
+        "has_type_hints",
+        "coupling"
+      ],
+      "function_name": "add",
+      "line_start": 1,
+      "line_end": 2
+    }
+  ],
+  "smells": [],
+  "refactoring": [],
+  "llm_available": false
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Code Analysis — Intelligent Static Analysis & Defect Prediction</title>
+    <meta name="description"
+        content="AI-powered static code analysis, defect prediction, and automated refactoring assistance for Python code.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <!-- CodeMirror -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+</head>
+
+<body>
+    <!-- ── Animated BG ── -->
+    <div class="bg-mesh"></div>
+
+    <!-- ── Header ── -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">🔍</div>
+                <div>
+                    <span class="logo-text">CodeSense AI</span>
+                    <span class="logo-sub">Intelligent Code Analysis</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <span id="llm-status-pill"
+                    class="status-pill {% if llm_available %}status-active{% else %}status-inactive{% endif %}">
+                    {% if llm_available %}⚡ LLM Active{% else %}⚠ LLM Offline{% endif %}
+                </span>
+                <a href="https://github.com" target="_blank" class="nav-link">Docs</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🧠 Powered by Google Gemini + Program Representation</div>
+            <h1 class="hero-title">
+                Intelligent <span class="gradient-text">Code Analysis</span><br>& Defect Prediction
+            </h1>
+            <p class="hero-sub">
+                Detect bugs, predict defects with ML, identify code smells, and get LLM-powered
+                refactoring suggestions — all from one unified dashboard.
+            </p>
+            <div class="capability-chips">
+                <span class="chip">🌳 AST + CFG + PDG</span>
+                <span class="chip">🛡 Static Analysis</span>
+                <span class="chip">🎯 Defect Prediction</span>
+                <span class="chip">👃 Code Smells</span>
+                <span class="chip">🔧 Auto Refactoring</span>
+                <span class="chip">📄 PDF Reports</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Upload Panel ── -->
+    <main class="container">
+        <div class="upload-card glass">
+            <div class="upload-tabs">
+                <button class="tab-btn active" id="tab-paste" onclick="switchTab('paste')">📝 Paste Code</button>
+                <button class="tab-btn" id="tab-upload" onclick="switchTab('upload')">📁 Upload File</button>
+                <button class="tab-btn" id="tab-sample" onclick="loadSample()">🧪 Load Sample</button>
+            </div>
+
+            <!-- Paste tab -->
+            <div id="pane-paste" class="tab-pane active">
+                <div class="editor-header">
+                    <span class="editor-lang">Python 3</span>
+                    <span class="editor-info" id="char-count">0 chars</span>
+                    <button class="btn-ghost" onclick="clearEditor()">Clear</button>
+                </div>
+                <textarea id="code-editor" placeholder="# Paste your Python code here..."></textarea>
+            </div>
+
+            <!-- Upload tab -->
+            <div id="pane-upload" class="tab-pane">
+                <div class="upload-zone" id="drop-zone">
+                    <div class="upload-icon">📂</div>
+                    <p>Drag & drop a <strong>.py</strong> file here, or click to browse</p>
+                    <input type="file" id="file-input" accept=".py,.txt" style="display:none"
+                        onchange="handleFileSelect(this)">
+                    <button class="btn-secondary" onclick="document.getElementById('file-input').click()">Browse
+                        File</button>
+                </div>
+                <div id="file-info" class="file-info" style="display:none"></div>
+            </div>
+
+            <div class="action-row">
+                <div class="analysis-options">
+                    <label class="option-check">
+                        <input type="checkbox" id="opt-llm" checked> 🤖 LLM Analysis
+                    </label>
+                    <label class="option-check">
+                        <input type="checkbox" id="opt-refactor" checked> 🔧 Refactoring
+                    </label>
+                    <label class="option-check">
+                        <input type="checkbox" id="opt-defect" checked> 🎯 Defect Prediction
+                    </label>
+                </div>
+                <button class="btn-primary" id="analyze-btn" onclick="startAnalysis()">
+                    <span class="btn-icon">🚀</span> Analyze Code
+                </button>
+            </div>
+
+            <!-- Progress -->
+            <div id="progress-section" class="progress-section" style="display:none">
+                <div class="progress-steps">
+                    <div class="progress-step" id="step-parse">🌳 Parsing AST & CFG</div>
+                    <div class="progress-step" id="step-static">🛡 Static Analysis</div>
+                    <div class="progress-step" id="step-defect">🎯 Defect Prediction</div>
+                    <div class="progress-step" id="step-llm">🤖 LLM Analysis</div>
+                    <div class="progress-step" id="step-report">📄 Generating Report</div>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="main-progress"></div>
+                </div>
+                <p class="progress-label" id="progress-label">Initializing...</p>
+            </div>
+        </div>
+
+        <!-- ── Results Panel ── -->
+        <div id="results-panel" class="results-panel" style="display:none">
+
+            <!-- Top Stats Bar -->
+            <div class="stats-bar glass" id="stats-bar"></div>
+
+            <!-- Tabs -->
+            <div class="result-tabs glass">
+                <button class="rtab active" onclick="showTab('tab-issues')" id="rtab-issues">🛡 Issues</button>
+                <button class="rtab" onclick="showTab('tab-defect')" id="rtab-defect">🎯 Defect Risk</button>
+                <button class="rtab" onclick="showTab('tab-smells')" id="rtab-smells">👃 Smells</button>
+                <button class="rtab" onclick="showTab('tab-refactor')" id="rtab-refactor">🔧 Refactoring</button>
+                <button class="rtab" onclick="showTab('tab-metrics')" id="rtab-metrics">📊 Metrics</button>
+                <button class="rtab" onclick="showTab('tab-llm')" id="rtab-llm">🤖 LLM</button>
+                <button class="rtab" onclick="showTab('tab-ast')" id="rtab-ast">🌳 AST</button>
+                <button class="btn-download" id="report-btn" onclick="downloadReport()">📄 Report</button>
+            </div>
+
+            <!-- Tab: Issues -->
+            <div id="tab-issues" class="rtab-pane active glass"></div>
+            <!-- Tab: Defect -->
+            <div id="tab-defect" class="rtab-pane glass"></div>
+            <!-- Tab: Smells -->
+            <div id="tab-smells" class="rtab-pane glass"></div>
+            <!-- Tab: Refactoring -->
+            <div id="tab-refactor" class="rtab-pane glass"></div>
+            <!-- Tab: Metrics -->
+            <div id="tab-metrics" class="rtab-pane glass"></div>
+            <!-- Tab: LLM -->
+            <div id="tab-llm" class="rtab-pane glass"></div>
+            <!-- Tab: AST -->
+            <div id="tab-ast" class="rtab-pane glass">
+                <canvas id="ast-canvas" width="900" height="500"
+                    style="width:100%;border-radius:8px;background:#0f172a"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer class="site-footer">
+        <p>LLM Code Analysis System · NRI Major Projects 2026 · Built with Google Gemini + scikit-learn + AST</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

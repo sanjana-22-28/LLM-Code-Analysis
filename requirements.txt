@@ -1,0 +1,43 @@
+# Core Web Framework
+flask==3.0.0
+flask-cors==4.0.0
+
+# LLM Integration
+google-generativeai==0.7.2
+
+# Code Analysis
+radon==6.0.1
+pylint==3.2.7
+pyflakes==3.2.0
+ast-decompiler==0.8.0
+
+# Program Representation
+networkx==3.3
+matplotlib==3.9.2
+graphviz==0.20.3
+
+# ML / Defect Prediction
+scikit-learn==1.5.2
+numpy==1.26.4
+pandas==2.2.2
+joblib==1.4.2
+imbalanced-learn==0.12.3
+xgboost==2.1.1
+
+# Report Generation
+reportlab==4.2.2
+jinja2==3.1.4
+weasyprint==62.3
+Pillow==10.4.0
+
+# Utilities
+python-dotenv==1.0.1
+pydantic==2.8.2
+colorama==0.4.6
+tqdm==4.66.5
+tabulate==0.9.0
+pygments==2.18.0
+
+# Testing
+pytest==8.3.3
+pytest-cov==5.0.0

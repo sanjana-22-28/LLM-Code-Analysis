@@ -1,0 +1,153 @@
+{
+  "id": "6327e1b1",
+  "filename": "pasted_code.py",
+  "timestamp": "2026-07-01T18:31:12.409549",
+  "source_preview": "print(\"hey there!\")",
+  "ast_data": {
+    "functions": [],
+    "classes": [],
+    "imports": [],
+    "globals": [],
+    "call_graph": {},
+    "summary": {
+      "total_lines": 1,
+      "blank_lines": 0,
+      "comment_lines": 0,
+      "code_lines": 1,
+      "num_functions": 0,
+      "num_classes": 0,
+      "num_imports": 0,
+      "comment_ratio": 0.0
+    }
+  },
+  "ast_tree": {
+    "name": "Module",
+    "children": [
+      {
+        "name": "Expr",
+        "children": [
+          {
+            "name": "Call",
+            "children": [
+              {
+                "name": "Name\nid=print",
+                "children": [
+                  {
+                    "name": "Load",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Constant\nvalue=hey there!\nkind=None",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cfg_data": {},
+  "pdg_data": {
+    "nodes": [],
+    "edges": []
+  },
+  "static_findings": [
+    {
+      "rule_id": "SA011",
+      "severity": "INFO",
+      "line": 1,
+      "message": "`print()` found in production code.",
+      "suggestion": "Replace with the `logging` module for proper log-level control."
+    }
+  ],
+  "static_summary": {
+    "total": 1,
+    "errors": 0,
+    "warnings": 0,
+    "info": 1
+  },
+  "llm_findings": [
+    {
+      "rule_id": "LLM000",
+      "severity": "INFO",
+      "line": 0,
+      "message": "LLM analysis unavailable. Set GOOGLE_GEMINI_API_KEY in .env to enable.",
+      "suggestion": "Get a free API key at https://aistudio.google.com/app/apikey",
+      "confidence": 1.0,
+      "source": "system"
+    }
+  ],
+  "defect_prediction": {
+    "probability": 0.1825,
+    "risk_level": "LOW",
+    "risk_color": "#22c55e",
+    "top_risk_factors": [
+      {
+        "factor": "Very low comment density",
+        "value": 0.0,
+        "threshold": 0.05,
+        "exceeded": true
+      }
+    ],
+    "features": {
+      "loc": 1.0,
+      "sloc": 1.0,
+      "comments": 0.0,
+      "blank": 0.0,
+      "comment_ratio": 0.0,
+      "avg_complexity": 1.0,
+      "max_complexity": 1.0,
+      "num_functions": 0.0,
+      "num_classes": 0.0,
+      "avg_function_length": 0.0,
+      "max_function_length": 0.0,
+      "num_imports": 0.0,
+      "num_globals": 0.0,
+      "avg_params": 0.0,
+      "max_params": 0.0,
+      "avg_nesting": 0.0,
+      "max_nesting": 0.0,
+      "halstead_volume": 0.0,
+      "halstead_difficulty": 0.0,
+      "halstead_effort": 0.0,
+      "maintainability_index": 100.0,
+      "num_try_except": 0.0,
+      "num_assertions": 0.0,
+      "has_type_hints": 0.0,
+      "coupling": 0.0
+    },
+    "feature_names": [
+      "loc",
+      "sloc",
+      "comments",
+      "blank",
+      "comment_ratio",
+      "avg_complexity",
+      "max_complexity",
+      "num_functions",
+      "num_classes",
+      "avg_function_length",
+      "max_function_length",
+      "num_imports",
+      "num_globals",
+      "avg_params",
+      "max_params",
+      "avg_nesting",
+      "max_nesting",
+      "halstead_volume",
+      "halstead_difficulty",
+      "halstead_effort",
+      "maintainability_index",
+      "num_try_except",
+      "num_assertions",
+      "has_type_hints",
+      "coupling"
+    ]
+  },
+  "fn_predictions": [],
+  "smells": [],
+  "refactoring": [],
+  "llm_available": false
+}

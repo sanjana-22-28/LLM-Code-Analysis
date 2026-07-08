@@ -1,0 +1,243 @@
+"""
+Report Generator
+Produces HTML and JSON analysis reports using Jinja2 templates.
+"""
+import os
+import json
+import uuid
+from datetime import datetime
+from typing import Dict, Any
+
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+from config import REPORTS_DIR
+
+
+REPORT_TEMPLATE = """\
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Code Analysis Report</title>
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; padding: 2rem; }}
+  .report-header {{ text-align: center; padding: 2rem 0; border-bottom: 2px solid #334155; margin-bottom: 2rem; }}
+  .report-header h1 {{ font-size: 2rem; color: #818cf8; }}
+  .report-header p {{ color: #94a3b8; margin-top: 0.5rem; }}
+  .section {{ margin-bottom: 2rem; background: #1e293b; border-radius: 12px; padding: 1.5rem; }}
+  .section h2 {{ color: #818cf8; font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; }}
+  .stats-grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }}
+  .stat-card {{ background: #0f172a; border-radius: 8px; padding: 1rem; text-align: center; }}
+  .stat-card .value {{ font-size: 2rem; font-weight: bold; }}
+  .stat-card .label {{ color: #94a3b8; font-size: 0.85rem; margin-top: 0.25rem; }}
+  .finding {{ background: #0f172a; border-left: 4px solid #334155; border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }}
+  .finding.ERROR  {{ border-left-color: #ef4444; }}
+  .finding.WARNING {{ border-left-color: #f59e0b; }}
+  .finding.INFO   {{ border-left-color: #3b82f6; }}
+  .badge {{ display: inline-block; padding: 0.15rem 0.6rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }}
+  .badge.ERROR   {{ background: #7f1d1d; color: #fca5a5; }}
+  .badge.WARNING {{ background: #78350f; color: #fcd34d; }}
+  .badge.INFO    {{ background: #1e3a5f; color: #93c5fd; }}
+  .badge.LOW     {{ background: #14532d; color: #86efac; }}
+  .badge.MEDIUM  {{ background: #78350f; color: #fcd34d; }}
+  .badge.HIGH    {{ background: #7f1d1d; color: #fca5a5; }}
+  .badge.CRITICAL{{ background: #3b0764; color: #d8b4fe; }}
+  .risk-meter {{ display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #0f172a; border-radius: 8px; }}
+  .risk-bar {{ flex: 1; height: 12px; background: #334155; border-radius: 6px; overflow: hidden; }}
+  .risk-fill {{ height: 100%; border-radius: 6px; }}
+  table {{ width: 100%; border-collapse: collapse; }}
+  th {{ text-align: left; color: #94a3b8; font-size: 0.8rem; padding: 0.5rem; border-bottom: 1px solid #334155; }}
+  td {{ padding: 0.5rem; border-bottom: 1px solid #1e293b; font-size: 0.875rem; }}
+  code {{ background: #0f172a; padding: 0.1rem 0.3rem; border-radius: 4px; font-family: monospace; font-size: 0.85em; color: #a5f3fc; }}
+  .smell-card {{ background: #0f172a; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }}
+  .smell-card h4 {{ color: #fbbf24; margin-bottom: 0.25rem; }}
+  footer {{ text-align: center; color: #475569; font-size: 0.8rem; margin-top: 3rem; }}
+</style>
+</head>
+<body>
+<div class="report-header">
+  <h1>🔍 Code Analysis Report</h1>
+  <p>Generated: {timestamp} | File: <code>{filename}</code></p>
+</div>
+
+<!-- Summary Stats -->
+<div class="section">
+  <h2>📊 Executive Summary</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="value" style="color:#3b82f6">{total_lines}</div>
+      <div class="label">Lines of Code</div>
+    </div>
+    <div class="stat-card">
+      <div class="value" style="color:{risk_color}">{risk_level}</div>
+      <div class="label">Defect Risk</div>
+    </div>
+    <div class="stat-card">
+      <div class="value" style="color:#ef4444">{static_errors}</div>
+      <div class="label">Static Errors</div>
+    </div>
+    <div class="stat-card">
+      <div class="value" style="color:#f59e0b">{static_warnings}</div>
+      <div class="label">Warnings</div>
+    </div>
+  </div>
+</div>
+
+<!-- Defect Prediction -->
+<div class="section">
+  <h2>🎯 Defect Prediction</h2>
+  <div class="risk-meter">
+    <span>Risk: <span class="badge {risk_level}">{risk_level}</span></span>
+    <div class="risk-bar"><div class="risk-fill" style="width:{prob_pct}%;background:{risk_color}"></div></div>
+    <span>{prob_pct}%</span>
+  </div>
+  {risk_factors_html}
+</div>
+
+<!-- Static Analysis Findings -->
+<div class="section">
+  <h2>🔒 Static Analysis Findings ({total_findings})</h2>
+  {findings_html}
+</div>
+
+<!-- Code Smells -->
+<div class="section">
+  <h2>👃 Code Smells ({num_smells})</h2>
+  {smells_html}
+</div>
+
+<!-- LLM Findings -->
+<div class="section">
+  <h2>🤖 LLM Deep Analysis ({num_llm})</h2>
+  {llm_html}
+</div>
+
+<!-- Refactoring -->
+<div class="section">
+  <h2>🔧 Refactoring Suggestions ({num_refactoring})</h2>
+  {refactoring_html}
+</div>
+
+<footer>Generated by LLM Code Analysis System &mdash; NRI Major Projects 2026</footer>
+</body>
+</html>
+"""
+
+
+class ReportGenerator:
+
+    def generate(self, analysis_result: Dict[str, Any], filename: str = "unknown") -> Dict[str, str]:
+        """Generate HTML and JSON reports. Returns dict with paths."""
+        report_id  = str(uuid.uuid4())[:8]
+        timestamp  = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        # Extract data
+        static     = analysis_result.get("static_findings", [])
+        llm_finds  = analysis_result.get("llm_findings", [])
+        smells     = analysis_result.get("smells", [])
+        refactor   = analysis_result.get("refactoring", [])
+        defect     = analysis_result.get("defect_prediction", {})
+        ast_data   = analysis_result.get("ast_data", {})
+
+        risk_level = defect.get("risk_level", "LOW")
+        risk_color = defect.get("risk_color", "#22c55e")
+        prob       = defect.get("probability", 0.0)
+        prob_pct   = int(prob * 100)
+
+        summary    = ast_data.get("summary", {})
+        total_lines = summary.get("total_lines", 0)
+
+        static_errors   = sum(1 for f in static if f.get("severity") == "ERROR")
+        static_warnings = sum(1 for f in static if f.get("severity") == "WARNING")
+
+        html = REPORT_TEMPLATE.format(
+            timestamp        = timestamp,
+            filename         = filename,
+            total_lines      = total_lines,
+            risk_level       = risk_level,
+            risk_color       = risk_color,
+            static_errors    = static_errors,
+            static_warnings  = static_warnings,
+            prob_pct         = prob_pct,
+            risk_factors_html = self._risk_factors_html(defect.get("top_risk_factors", [])),
+            total_findings   = len(static),
+            findings_html    = self._findings_html(static),
+            num_smells       = len(smells),
+            smells_html      = self._smells_html(smells),
+            num_llm          = len(llm_finds),
+            llm_html         = self._findings_html(llm_finds),
+            num_refactoring  = len(refactor),
+            refactoring_html = self._refactoring_html(refactor),
+        )
+
+        html_path = os.path.join(REPORTS_DIR, f"report_{report_id}.html")
+        json_path = os.path.join(REPORTS_DIR, f"report_{report_id}.json")
+
+        with open(html_path, "w", encoding="utf-8") as f:
+            f.write(html)
+        with open(json_path, "w", encoding="utf-8") as f:
+            json.dump(analysis_result, f, indent=2, default=str)
+
+        return {"html": html_path, "json": json_path, "id": report_id}
+
+    # ── HTML Helpers ──────────────────────────────────────────────────────
+
+    def _findings_html(self, findings):
+        if not findings:
+            return '<p style="color:#64748b">No findings.</p>'
+        parts = []
+        for f in findings:
+            sev = f.get("severity", "INFO")
+            parts.append(
+                f'<div class="finding {sev}">'
+                f'<span class="badge {sev}">{sev}</span> '
+                f'<code>L{f.get("line", 0)}</code> '
+                f'<strong>[{f.get("rule_id", "")}]</strong> {f.get("message", "")}'
+                f'<br><small style="color:#94a3b8">💡 {f.get("suggestion","")}</small>'
+                f'</div>'
+            )
+        return "\n".join(parts)
+
+    def _smells_html(self, smells):
+        if not smells:
+            return '<p style="color:#64748b">No code smells detected.</p>'
+        parts = []
+        for s in smells:
+            sev = s.get("severity", "WARNING")
+            parts.append(
+                f'<div class="smell-card">'
+                f'<h4>👃 {s.get("name","")} <span class="badge {sev}">{sev}</span></h4>'
+                f'<p style="color:#94a3b8">{s.get("description","")}</p>'
+                f'<small>Element: <code>{s.get("element","")}</code> | Line: {s.get("line",0)}</small>'
+                f'</div>'
+            )
+        return "\n".join(parts)
+
+    def _refactoring_html(self, suggestions):
+        if not suggestions:
+            return '<p style="color:#64748b">No refactoring suggestions generated.</p>'
+        parts = []
+        for s in suggestions:
+            risk = s.get("risk_level", "LOW")
+            parts.append(
+                f'<div class="smell-card">'
+                f'<h4>🔧 {s.get("refactoring_name","")} <span class="badge {risk}">{risk} risk</span></h4>'
+                f'<p>{s.get("explanation","")}</p>'
+                + (f'<pre style="background:#0f172a;padding:0.75rem;border-radius:6px;margin-top:0.5rem;overflow-x:auto;font-size:0.8rem"><code>{s.get("refactored_code","")}</code></pre>' if s.get("refactored_code") else "")
+                + "</div>"
+            )
+        return "\n".join(parts)
+
+    def _risk_factors_html(self, factors):
+        if not factors:
+            return ""
+        rows = "".join(
+            f'<tr><td>{f["factor"]}</td><td style="color:#f59e0b">{f["value"]}</td><td>{f["threshold"]}</td></tr>'
+            for f in factors
+        )
+        return f"""
+<table style="margin-top:1rem">
+  <thead><tr><th>Risk Factor</th><th>Value</th><th>Threshold</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>"""
